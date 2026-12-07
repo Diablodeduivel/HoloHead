@@ -1,0 +1,22 @@
+<Window x:Class="HoloHead.MainWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:local="clr-namespace:HoloHead"
+		Title="HoloHead"
+		WindowStyle="None"
+		AllowsTransparency="True"
+		Background="Transparent"
+		Topmost="True"
+		ShowInTaskbar="False"
+		ResizeMode="NoResize"
+		Width="320" Height="320">
+	<Grid>
+		<local:HologramHead x:Name="Head" />
+		<!-- only visible while in edit mode (Ctrl+Alt+H) -->
+		<Border x:Name="EditBorder"
+				BorderBrush="#FF00E5FF"
+				BorderThickness="1"
+				Visibility="Collapsed"
+				IsHitTestVisible="False" />
+	</Grid>
+</Window>

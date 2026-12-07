@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<!-- WinForms is only used for the tray icon and the colour picker dialog -->
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AssemblyName>HoloHead</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- WPF + WinForms together cause ambiguous type names (Application, Color, ...) unless these are removed -->
+		<Using Remove="System.Windows.Forms" />
+		<Using Remove="System.Drawing" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- WASAPI loopback capture (listens to what a playback device is playing) -->
+		<PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+		<None Update="HeadFbx.rig">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Head.rig">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Head.obj">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>
