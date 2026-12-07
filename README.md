@@ -28,7 +28,7 @@ A talking hologram head for your desktop. HoloHead draws a glowing, contour-line
 ## Build and run
 
 ```powershell
-git clone https://github.com/<you>/HoloHead.git
+git clone https://github.com/Diablodeduivel/HoloHead
 cd HoloHead
 dotnet run -c Release
 ```
